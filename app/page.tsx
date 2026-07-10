@@ -137,29 +137,29 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-1 flex-col min-h-screen bg-background text-foreground">
-      <header className="w-full border-b border-black/10 dark:border-white/10 px-4 py-4 sm:px-6">
-        <div className="mx-auto max-w-2xl">
-          <h1 className="text-xl font-bold sm:text-2xl">Where Am I?</h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Instant Location Finder
-          </p>
+    <div className="flex flex-1 flex-col min-h-screen">
+      <header className="w-full border-b border-gray-200 bg-white px-4 py-4 sm:px-6">
+        <div className="mx-auto max-w-2xl text-center">
+          <h1 className="text-xl font-bold text-gray-900 sm:text-2xl">
+            Where Am I?
+          </h1>
+          <p className="text-sm text-gray-500">Instant Location Finder</p>
         </div>
       </header>
 
-      <main className="flex flex-1 flex-col items-center px-4 py-8 sm:px-6 sm:py-12">
+      <main className="flex flex-1 flex-col items-center bg-main-bg px-4 py-8 sm:px-6 sm:py-12">
         <div className="w-full max-w-2xl">
           {/* Loading State */}
           {state === "loading" && (
             <section
               aria-label="Loading location"
-              className="flex flex-col items-center justify-center gap-4 py-16"
+              className="flex flex-col items-center justify-center gap-4 py-16 sm:py-24"
             >
-              <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-200 border-t-zinc-800 dark:border-zinc-700 dark:border-t-zinc-200" />
-              <p className="text-lg text-zinc-600 dark:text-zinc-400">
+              <div className="h-10 w-10 animate-spin rounded-full border-4 border-zinc-700 border-t-zinc-200" />
+              <p className="text-lg text-zinc-400">
                 Finding your location...
               </p>
-              <p className="text-sm text-zinc-400 dark:text-zinc-500">
+              <p className="text-sm text-zinc-500">
                 Please allow location access when prompted.
               </p>
             </section>
@@ -167,28 +167,31 @@ export default function Home() {
 
           {/* Success State */}
           {state === "success" && location && (
-            <section aria-label="Location result" className="flex flex-col gap-6">
-              <article className="rounded-xl border border-black/10 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-zinc-900 sm:p-8">
-                <h2 className="mb-1 text-sm font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+            <section
+              aria-label="Location result"
+              className="flex flex-col gap-6"
+            >
+              <article className="rounded-xl border border-white/10 bg-zinc-900 p-6 shadow-sm sm:p-8">
+                <h2 className="mb-1 text-sm font-medium uppercase tracking-wide text-zinc-400">
                   Your Location
                 </h2>
                 {location.address ? (
                   <div className="mt-3">
-                    <p className="text-2xl font-semibold leading-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
+                    <p className="text-2xl font-semibold leading-tight text-zinc-100 sm:text-3xl">
                       {location.address.displayAddress}
                     </p>
                   </div>
                 ) : (
                   <div className="mt-3">
-                    <p className="text-sm text-amber-600 dark:text-amber-400 mb-2">
+                    <p className="mb-2 text-sm text-amber-400">
                       Could not resolve address. Showing raw coordinates:
                     </p>
-                    <p className="text-2xl font-semibold leading-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl font-mono">
+                    <p className="font-mono text-2xl font-semibold leading-tight text-zinc-100 sm:text-3xl">
                       {location.lat.toFixed(6)}, {location.lng.toFixed(6)}
                     </p>
                   </div>
                 )}
-                <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400 font-mono">
+                <p className="mt-3 font-mono text-sm text-zinc-400">
                   {location.lat.toFixed(6)}, {location.lng.toFixed(6)}
                 </p>
               </article>
@@ -196,12 +199,10 @@ export default function Home() {
               <div className="flex flex-col gap-3 sm:flex-row">
                 <button
                   onClick={handleCopyAddress}
-                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-zinc-100 px-5 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-300"
                 >
                   {addressCopied ? (
-                    <span className="text-green-300 dark:text-green-700">
-                      Copied!
-                    </span>
+                    <span className="text-green-700">Copied!</span>
                   ) : (
                     <>
                       <svg
@@ -233,12 +234,10 @@ export default function Home() {
 
                 <button
                   onClick={handleShareLink}
-                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-zinc-200 px-5 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-zinc-700 px-5 text-sm font-medium text-zinc-100 transition-colors hover:bg-zinc-800"
                 >
                   {linkCopied ? (
-                    <span className="text-green-600 dark:text-green-400">
-                      Copied!
-                    </span>
+                    <span className="text-green-400">Copied!</span>
                   ) : (
                     <>
                       <svg
@@ -263,7 +262,7 @@ export default function Home() {
 
                 <button
                   onClick={fetchLocation}
-                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-zinc-200 px-5 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                  className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg border border-zinc-700 px-5 text-sm font-medium text-zinc-100 transition-colors hover:bg-zinc-800"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -292,8 +291,8 @@ export default function Home() {
               aria-label="Location error"
               className="flex flex-col items-center gap-6 py-12"
             >
-              <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center dark:border-red-800/50 dark:bg-red-900/20 sm:p-8">
-                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/50">
+              <div className="rounded-xl border border-red-800/50 bg-red-900/20 p-6 text-center sm:p-8">
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-900/50">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -304,7 +303,7 @@ export default function Home() {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="text-red-600 dark:text-red-400"
+                    className="text-red-400"
                     aria-hidden="true"
                   >
                     <circle cx="12" cy="12" r="10" />
@@ -312,12 +311,12 @@ export default function Home() {
                     <line x1="12" y1="16" x2="12.01" y2="16" />
                   </svg>
                 </div>
-                <h2 className="mb-2 text-lg font-semibold text-red-800 dark:text-red-200">
+                <h2 className="mb-2 text-lg font-semibold text-red-200">
                   {errorType === "permission" && "Location Access Denied"}
                   {errorType === "timeout" && "Request Timed Out"}
                   {errorType === "general" && "Location Unavailable"}
                 </h2>
-                <p className="text-sm leading-relaxed text-red-700 dark:text-red-300">
+                <p className="text-sm leading-relaxed text-red-300">
                   {errorMessage}
                 </p>
               </div>
@@ -325,7 +324,7 @@ export default function Home() {
               {(errorType === "timeout" || errorType === "general") && (
                 <button
                   onClick={fetchLocation}
-                  className="flex h-12 items-center justify-center gap-2 rounded-lg bg-zinc-900 px-6 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+                  className="flex h-12 items-center justify-center gap-2 rounded-lg bg-zinc-100 px-6 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-300"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -350,9 +349,9 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="w-full border-t border-black/10 px-4 py-4 dark:border-white/10 sm:px-6">
+      <footer className="w-full border-t border-white/10 bg-main-bg px-4 py-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs text-zinc-400 dark:text-zinc-500">
+          <p className="text-xs text-zinc-500">
             Location data provided by OpenStreetMap Nominatim
           </p>
         </div>

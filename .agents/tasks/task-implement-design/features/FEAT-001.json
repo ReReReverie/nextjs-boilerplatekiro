@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Implement the design mockup for the Where Am I? location finder app. The design shows: (1) A light-colored header area with 'Where Am I?' bold title and 'Instant Location Finder' subtitle in a muted/slightly tinted color, separated from the body by a subtle border line. (2) A very dark (near-black) main content area that takes up the rest of the viewport. (3) The loading state is vertically centered in the dark area with a circular spinner, 'Finding your location...' in light gray, and 'Please allow location access when prompted.' in a more muted gray. The overall appearance forces dark mode on the main body while the header retains a lighter appearance creating contrast.",
+  "status": "in_progress",
+  "steps": [
+    "Update app/globals.css to set the default theme to dark mode appearance for the main body area. The design shows the body/main area is always dark (#0a0a0a or similar very dark color). The header area should remain light. Consider using class-based dark mode or setting explicit colors.",
+    "Update app/page.tsx to match the design mockup exactly: (1) The header should have a white/light background with dark text for 'Where Am I?' title and a slightly muted/grayish-blue subtitle for 'Instant Location Finder'. A thin border separates it from the main content. (2) The main content area should have a very dark background (#0a0a0a or near-black). (3) The loading spinner should be a simple circular/ring spinner (matching the design's spinner style - a partial ring that animates). (4) 'Finding your location...' text should be in a medium gray. (5) 'Please allow location access when prompted.' should be in a lighter/more muted gray. (6) The success and error states should also work against the dark background. Ensure all Tailwind classes are responsive and semantic HTML is used for layout sections (header, main, footer, section, article elements).",
+    "Update app/layout.tsx if needed to support the dark body styling.",
+    "Verify the build passes with 'bun run build' and lint passes with 'bun run lint'."
+  ],
+  "acceptance_criteria": [
+    "The page renders with a light header (white/near-white background) containing 'Where Am I?' in bold dark text and 'Instant Location Finder' in muted gray/blue text",
+    "The main content area has a very dark/near-black background (#0a0a0a or similar)",
+    "A subtle border/line separates the header from the dark main area",
+    "The loading state shows a circular spinner centered in the dark main area with appropriate text styling",
+    "The design uses responsive Tailwind CSS utility classes",
+    "Semantic HTML is used for all layout sections (header, main, footer, section, article)",
+    "'bun run build' passes successfully",
+    "'bun run lint' passes successfully"
+  ],
+  "verification": [
+    "Run 'bun run build' and confirm it completes without errors",
+    "Run 'bun run lint' and confirm no lint errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
