@@ -202,7 +202,7 @@ export default function Home() {
                   className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-zinc-100 px-5 text-sm font-medium text-zinc-900 transition-colors hover:bg-zinc-300"
                 >
                   {addressCopied ? (
-                    <span className="text-green-700">Copied!</span>
+                    <span className="text-green-800">Copied!</span>
                   ) : (
                     <>
                       <svg
