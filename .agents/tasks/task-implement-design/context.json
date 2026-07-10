@@ -1,0 +1,21 @@
+{
+  "project_type": "Next.js 16.2.4 app with React 19, TypeScript, Tailwind CSS v4",
+  "language": "TypeScript/React",
+  "build_system": "Next.js with bun as package manager (npm not available in sandbox). Uses @tailwindcss/postcss for Tailwind CSS v4.",
+  "test_framework": "No test framework configured - project uses ESLint for linting only",
+  "build_command": "bun run build",
+  "test_command": "bun run lint",
+  "verification_instructions": "1. Run 'bun run build' to verify production build succeeds. 2. Run 'bun run lint' to verify no lint errors.",
+  "snapshot_or_generated_files": null,
+  "setup_instructions": "Run 'bun install' in project root. Node/npm not available - use bun.",
+  "environment_constraints": "No npm/node CLI available - only bun. OPEN_INTERNET network mode. No test framework configured.",
+  "contribution_requirements": "Use responsive Tailwind CSS utility classes. Use semantic HTML for all layout sections. AGENTS.md warns about Next.js breaking changes but no relevant docs directory exists.",
+  "key_patterns": "Single page app with client component (use client). Three UI states: loading, success, error. Uses Geist and Geist_Mono fonts from next/font/google. Tailwind CSS v4 with @theme inline directive for CSS variables. Dark mode uses prefers-color-scheme media query.",
+  "relevant_files": [
+    "app/page.tsx",
+    "app/layout.tsx",
+    "app/globals.css",
+    "app/lib/geocode.ts"
+  ],
+  "directory_structure": "app/ - Next.js app directory with page.tsx (main page), layout.tsx (root layout), globals.css (styles), lib/geocode.ts (geocoding utility). public/ - static assets (SVGs). No tests directory."
+}
