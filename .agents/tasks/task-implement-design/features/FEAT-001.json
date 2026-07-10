@@ -24,5 +24,5 @@
     "Run 'bun run lint' and confirm no lint errors"
   ],
   "blocked_reason": null,
-  "findings": "Build produces NotImplementedError warnings about worker_threads options in Bun but completes successfully. Removed prefers-color-scheme dark mode media query since the design enforces a dark main area always. Added custom Tailwind v4 theme colors (main-bg, main-fg) for the dark main content area."
+  "findings": "Build produces NotImplementedError warnings about worker_threads options in Bun but completes successfully. Removed prefers-color-scheme dark mode media query since the design enforces a dark main area always. Added custom Tailwind v4 theme color (main-bg) for the dark main content area. Post-review fixes: removed unused --main-fg CSS variable and its theme mapping, added direct CSS background on main element to prevent white flash before hydration, changed text-green-700 to text-green-800 on Copied feedback for better WCAG AA contrast."
 }
