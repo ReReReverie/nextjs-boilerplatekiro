@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Where Am I? - Instant Location Finder",
-  description: "Find your current location instantly with address and coordinates",
+  description:
+    "Find your current location instantly with address, coordinates, and an interactive map",
 };
 
 export default function RootLayout({
@@ -27,7 +28,9 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-geo-dark text-foreground">
+        {children}
+      </body>
     </html>
   );
 }
